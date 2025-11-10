@@ -1,0 +1,10 @@
+{
+  "symbol": "EURUSD",
+  "order_type": "BUY",
+  "lot_size": 0.10,
+  "stop_loss": 1.0850,
+  "take_profit": 1.0950,
+  "comment": "Sample alert from TradingView",
+  "alert_id": "tv-alert-123"
+}
+

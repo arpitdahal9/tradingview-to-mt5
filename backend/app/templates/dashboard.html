@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradingView → MT5 Bridge</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+        margin: 0;
+        padding: 2rem;
+      }
+      h1 {
+        margin-bottom: 1rem;
+        font-size: 1.8rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1.5rem;
+      }
+      th,
+      td {
+        padding: 0.75rem;
+        border-bottom: 1px solid #1e293b;
+        text-align: left;
+      }
+      th {
+        background: #1e293b;
+      }
+      tr:nth-child(even) {
+        background: rgba(15, 23, 42, 0.6);
+      }
+      .status {
+        text-transform: uppercase;
+        font-weight: bold;
+      }
+      .status.pending {
+        color: #fbbf24;
+      }
+      .status.claimed {
+        color: #60a5fa;
+      }
+      .status.executed {
+        color: #34d399;
+      }
+      .status.failed {
+        color: #f87171;
+      }
+      .meta {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+      }
+      .latency {
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>TradingView → MT5 Bridge</h1>
+    <div class="meta">
+      <div>Total orders: {{ orders | length }}</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Received</th>
+          <th>Symbol</th>
+          <th>Side</th>
+          <th>Lots</th>
+          <th>SL</th>
+          <th>TP</th>
+          <th>Status</th>
+          <th>Attempts</th>
+          <th>Latency (ms)</th>
+          <th>Last Error</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td>{{ order.received_at.strftime("%Y-%m-%d %H:%M:%S") if order.received_at else "-" }}</td>
+          <td>{{ order.symbol }}</td>
+          <td>{{ order.order_type }}</td>
+          <td>{{ "%.2f"|format(order.lot_size) }}</td>
+          <td>{{ order.stop_loss or "-" }}</td>
+          <td>{{ order.take_profit or "-" }}</td>
+          <td class="status {{ order.status.value }}">{{ order.status.value }}</td>
+          <td>{{ order.attempt_count }}/{{ order.max_attempts }}</td>
+          <td class="latency">{{ order.latency_ms or "-" }}</td>
+          <td>{{ order.last_error or "-" }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="10">No trades yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>
+
